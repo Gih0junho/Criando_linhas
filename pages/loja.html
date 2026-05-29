@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Premium - Criando Crochê</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="ideias.html" class="nav-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Ideias</span>
+        </a>
+        <a href="receitas.html" class="nav-item">
+            <i class="fas fa-book-open"></i>
+            <span>Receitas</span>
+        </a>
+        <a href="loja.html" class="nav-item active">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Loja <span id="cart-count" class="cart-badge">0</span></span>
+        </a>
+        <a href="conta.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Conta</span>
+        </a>
+    </nav>
+
+    <main>
+        <div class="section-title fade-in">
+            <h1>Loja Premium</h1>
+            <div id="cart-btn" class="btn btn-outline" style="padding: 10px 20px; border-radius: 15px;" onclick="window.location.href='pagamento.html'">
+                <i class="fas fa-shopping-cart"></i> Checkout
+            </div>
+        </div>
+
+        <div class="search-container fade-in">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" placeholder="O que você está procurando hoje?">
+        </div>
+
+        <div class="categories-row fade-in">
+            <div class="cat-pill active">Todos</div>
+            <div class="cat-pill">Agulhas</div>
+            <div class="cat-pill">Fios</div>
+            <div class="cat-pill">Acessórios</div>
+            <div class="cat-pill">Kits</div>
+        </div>
+
+        <div class="grid fade-in">
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="../img/16.jpg" alt="Kit Agulhas">
+                </div>
+                <div class="card-body">
+                    <span class="tag" style="background: #E8F5E9; color: #2E7D32;">Best Seller</span>
+                    <h3 class="card-title">Kit Agulhas Ergonômicas</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Set com 9 tamanhos e estojo.</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; font-size: 1.2rem; color: var(--accent-color);">R$ 129,90</span>
+                        <button class="btn btn-primary" style="padding: 10px 15px;" onclick="addToCart({id: 'prod-1', name: 'Kit Agulhas Ergonômicas', price: 129.90})"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="../img/17.png" alt="Fio Algodão">
+                </div>
+                <div class="card-body">
+                    <span class="tag" style="background: #F3E5F5; color: #7B1FA2;">Novidade</span>
+                    <h3 class="card-title">Fio Algodão Premium</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Cores pastéis exclusivas.</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; font-size: 1.2rem; color: var(--accent-color);">R$ 24,50</span>
+                        <button class="btn btn-primary" style="padding: 10px 15px;" onclick="addToCart({id: 'prod-2', name: 'Fio Algodão Premium', price: 24.50})"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="../img/18.jpg" alt="Marcadores">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Marcadores de Pontos</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px;">Pacote com 50 unidades coloridas.</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; font-size: 1.2rem; color: var(--accent-color);">R$ 15,00</span>
+                        <button class="btn btn-primary" style="padding: 10px 15px;" onclick="addToCart({id: 'prod-3', name: 'Marcadores de Pontos', price: 15.00})"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

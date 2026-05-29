@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Criando Crochê</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="ideias.html" class="nav-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Ideias</span>
+        </a>
+        <a href="receitas.html" class="nav-item">
+            <i class="fas fa-book-open"></i>
+            <span>Receitas</span>
+        </a>
+        <a href="loja.html" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Loja</span>
+        </a>
+        <a href="conta.html" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Conta</span>
+        </a>
+    </nav>
+
+    <main>
+        <div class="account-header fade-in">
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <h2 id="user-name">Artesã Criativa</h2>
+                <p style="color: var(--text-light);">membro desde Maio 2026</p>
+            </div>
+        </div>
+
+        <section class="mb-20 fade-in" style="animation-delay: 0.2s;">
+            <h3 class="mb-20">Atalhos Rápidos</h3>
+            <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <a href="favoritos.html" class="card" style="padding: 20px; text-align: center; text-decoration: none; color: inherit;">
+                    <i class="fas fa-heart" style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p style="font-weight: 600;">Favoritos</p>
+                </a>
+                <div class="card" style="padding: 20px; text-align: center; cursor: pointer;">
+                    <i class="fas fa-box" style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p style="font-weight: 600;">Meus Pedidos</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card fade-in" style="animation-delay: 0.4s; padding: 25px;">
+            <h3 class="mb-20">Configurações do Perfil</h3>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" class="form-control" value="Artesã Criativa">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" class="form-control" value="contato@artesa.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Telefone</label>
+                    <input type="tel" class="form-control" placeholder="(11) 99999-9999">
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;">Salvar Alterações</button>
+            </form>
+        </section>
+
+        <section class="mt-20 fade-in" style="animation-delay: 0.6s; text-align: center;">
+            <button class="btn btn-outline" style="width: 100%; border-color: #ff4d4d; color: #ff4d4d;" onclick="logout()">Sair da Conta</button>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+    <script>
+        function logout() {
+            if(confirm('Tem certeza que deseja sair?')) {
+                alert('Sessão encerrada.');
+                window.location.href = '../index.html';
+            }
+        }
+    </script>
+</body>
+</html>

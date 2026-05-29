@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - Criando Crochê</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <main style="padding-top: 40px;">
+        <div class="fade-in">
+            <a href="loja.html" style="text-decoration: none; color: var(--text-light); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+                <i class="fas fa-arrow-left"></i> Voltar para a Loja
+            </a>
+            
+            <h1 class="mb-20">Finalizar Compra</h1>
+
+            <div class="grid" style="grid-template-columns: 1fr; gap: 30px;">
+                <!-- Resumo do Pedido -->
+                <div class="card" style="padding: 25px;">
+                    <h3 class="mb-20">Resumo do Pedido</h3>
+                    <div id="checkout-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--beige-light); display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+                        <span>Total</span>
+                        <span id="checkout-total">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <!-- Método de Pagamento -->
+                <div class="card" style="padding: 25px;">
+                    <h3 class="mb-20">Forma de Pagamento</h3>
+                    <div class="categories-row" style="margin-bottom: 20px;">
+                        <div class="cat-pill active" onclick="selectPayment('card')"><i class="far fa-credit-card"></i> Cartão</div>
+                        <div class="cat-pill" onclick="selectPayment('pix')"><i class="fas fa-qrcode"></i> Pix</div>
+                        <div class="cat-pill" onclick="selectPayment('boleto')"><i class="fas fa-barcode"></i> Boleto</div>
+                    </div>
+
+                    <form id="payment-form">
+                        <div id="card-fields">
+                            <div class="form-group">
+                                <label class="form-label">Número do Cartão</label>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group">
+                                    <label class="form-label">Validade</label>
+                                    <input type="text" class="form-control" placeholder="MM/AA">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nome no Cartão</label>
+                                <input type="text" class="form-control" placeholder="Como impresso no cartão">
+                            </div>
+                        </div>
+                        
+                        <div id="pix-fields" style="display: none; text-align: center; padding: 20px;">
+                            <i class="fas fa-qrcode" style="font-size: 5rem; color: var(--accent-color); margin-bottom: 20px;"></i>
+                            <p>O QR Code será gerado após a confirmação.</p>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="confirmOrder()">Confirmar e Pagar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+    <script>
+        function selectPayment(type) {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            event.target.closest('.cat-pill').classList.add('active');
+            
+            document.getElementById('card-fields').style.display = type === 'card' ? 'block' : 'none';
+            document.getElementById('pix-fields').style.display = type === 'pix' ? 'block' : 'none';
+        }
+
+        function confirmOrder() {
+            alert('Pagamento processado com sucesso! Você receberá a confirmação por e-mail.');
+            localStorage.setItem('cart', '[]');
+            window.location.href = 'conta.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('checkout-items');
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Seu carrinho está vazio.</p>';
+                return;
+            }
+
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'order-item';
+                div.innerHTML = `<span>${item.name}</span> <span>R$ ${item.price.toFixed(2).replace('.', ',')}</span>`;
+                container.appendChild(div);
+                total += item.price;
+            });
+
+            document.getElementById('checkout-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receitas por Nível - Criando Crochê</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="ideias.html" class="nav-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Ideias</span>
+        </a>
+        <a href="receitas.html" class="nav-item active">
+            <i class="fas fa-book-open"></i>
+            <span>Receitas</span>
+        </a>
+        <a href="loja.html" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Loja</span>
+        </a>
+        <a href="conta.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Conta</span>
+        </a>
+    </nav>
+
+    <main>
+        <h1 class="mb-20 fade-in">Nossas Receitas</h1>
+
+        <div class="search-container fade-in">
+            <i class="fas fa-search"></i>
+            <input type="text" class="form-control" placeholder="Qual receita quer aprender hoje?">
+        </div>
+
+        <div class="categories-row fade-in">
+            <div class="cat-pill active" onclick="filterLevel('all')">Todos</div>
+            <div class="cat-pill" onclick="filterLevel('beginner')">Iniciante</div>
+            <div class="cat-pill" onclick="filterLevel('inter')">Intermediário</div>
+            <div class="cat-pill" onclick="filterLevel('expert')">Avançado</div>
+        </div>
+
+        <div class="grid fade-in">
+            <!-- Iniciante -->
+            <div class="card" data-level="beginner">
+                <div class="card-img-container">
+                    <button class="fav-btn" data-id="rec-1"><i class="far fa-heart"></i></button>
+                    <img src="../img/7.jpg" alt="Flor">
+                </div>
+                <div class="card-body">
+                    <span class="tag tag-beginner">Iniciante</span>
+                    <h3 class="card-title">Flor de Aplicação</h3>
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 15 min</span>
+                        <span><i class="fas fa-star" style="color: gold;"></i> 4.9</span>
+                    </div>
+                    <a href="receita-detalhe.html?id=rec-1" class="btn btn-primary" style="width: 100%;">Ver Detalhes</a>
+                </div>
+            </div>
+
+            <!-- Intermediário -->
+            <div class="card" data-level="inter">
+                <div class="card-img-container">
+                    <button class="fav-btn" data-id="rec-2"><i class="far fa-heart"></i></button>
+                    <img src="../img/8.jpg" alt="Coelho">
+                </div>
+                <div class="card-body">
+                    <span class="tag tag-inter">Intermediário</span>
+                    <h3 class="card-title">Amigurumi Coelho</h3>
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 3h</span>
+                        <span><i class="fas fa-star" style="color: gold;"></i> 4.8</span>
+                    </div>
+                    <a href="receita-detalhe.html?id=rec-2" class="btn btn-primary" style="width: 100%;">Ver Detalhes</a>
+                </div>
+            </div>
+
+            <!-- Avançado -->
+            <div class="card" data-level="expert">
+                <div class="card-img-container">
+                    <button class="fav-btn" data-id="rec-3"><i class="far fa-heart"></i></button>
+                    <img src="../img/9.jpg" alt="Blusa">
+                </div>
+                <div class="card-body">
+                    <span class="tag tag-expert">Avançado</span>
+                    <h3 class="card-title">Blusa Vazada Verão</h3>
+                    <div class="card-meta">
+                        <span><i class="far fa-clock"></i> 6h</span>
+                        <span><i class="fas fa-star" style="color: gold;"></i> 5.0</span>
+                    </div>
+                    <a href="receita-detalhe.html?id=rec-3" class="btn btn-primary" style="width: 100%;">Ver Detalhes</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+    <script>
+        function filterLevel(level) {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (level === 'all' || card.getAttribute('data-level') === level) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

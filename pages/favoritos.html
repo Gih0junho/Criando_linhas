@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Favoritos - Criando Crochê</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="ideias.html" class="nav-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Ideias</span>
+        </a>
+        <a href="receitas.html" class="nav-item">
+            <i class="fas fa-book-open"></i>
+            <span>Receitas</span>
+        </a>
+        <a href="loja.html" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Loja <span id="cart-count" class="cart-badge">0</span></span>
+        </a>
+        <a href="favoritos.html" class="nav-item active">
+            <i class="fas fa-heart"></i>
+            <span>Favoritos</span>
+        </a>
+    </nav>
+
+    <main>
+        <h1 class="mb-20">Meus Favoritos</h1>
+        <div id="favorites-container" class="grid">
+            <!-- Will be populated by JS -->
+            <p id="no-favs" style="grid-column: 1/-1; text-align: center; margin-top: 50px; display: none;">Você ainda não salvou nenhuma receita favorita.</p>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+    <script>
+        const allItems = [
+            {id: 'destaque-1', title: 'Urso com Coração', tag: 'Amigurumi', img: 'img/2.png', desc: 'Uma receita fofa e fácil para iniciantes.'},
+            {id: 'destaque-2', title: 'bandana', tag: 'Acessórios', img: 'img/5.jpg', desc: 'Tendência para o verão com pontos modernos.'},
+            {id: 'destaque-3', title: 'Vaso de Flores', tag: 'Decoração', img: 'img/6.jpg', desc: 'Deixe sua casa mais aconchegante.'},
+            {id: 'rec-1', title: 'Flor Simples de Aplicação', tag: 'Iniciante', img: 'img/7.jpg', desc: 'Perfeita para começar e decorar suas peças.'},
+            {id: 'rec-2', title: 'Amigurumi Coelho Cogumelo', tag: 'Intermediário', img: 'img/8.jpg', desc: 'Aprenda a fazer este amiguinho fofo passo a passo.'},
+            {id: 'rec-3', title: 'Blusa de Verão', tag: 'Avançado', img: 'img/9.jpg', desc: 'Um desafio elegante para quem já domina o crochê.'}
+        ];
+
+        const renderFavorites = () => {
+            const favs = getFavorites();
+            const container = document.getElementById('favorites-container');
+            const noFavs = document.getElementById('no-favs');
+            
+            container.innerHTML = '';
+            const filtered = allItems.filter(item => favs.includes(item.id));
+
+            if (filtered.length === 0) {
+                noFavs.style.display = 'block';
+                container.appendChild(noFavs);
+            } else {
+                noFavs.style.display = 'none';
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <button class="fav-btn active" onclick="toggleFavAndRefresh('${item.id}')"><i class="fas fa-heart"></i></button>
+                        <img src="${item.img}" alt="${item.title}">
+                        <div class="card-body">
+                            <span class="tag">${item.tag}</span>
+                            <h3 class="card-title">${item.title}</h3>
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        };
+
+        const toggleFavAndRefresh = (id) => {
+            toggleFavorite(id);
+            renderFavorites();
+        };
+
+        document.addEventListener('DOMContentLoaded', renderFavorites);
+    </script>
+</body>
+</html>
