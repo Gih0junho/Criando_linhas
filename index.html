@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criando Crochê - Inspiração e Receitas</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="theme-color" content="#C97B9F">
+</head>
+<body>
+    <div id="splash-screen">
+        <img src="icons/1.png" alt="Logo">
+        <h2 style="color: var(--accent-color); margin-top: 20px; font-family: 'Outfit';">Criando Crochê</h2>
+    </div>
+
+    <button id="install-btn" class="btn btn-primary" style="position: fixed; top: 20px; right: 20px; z-index: 1001; display: none;">📲 Instalar App</button>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="pages/ideias.html" class="nav-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Ideias</span>
+        </a>
+        <a href="pages/receitas.html" class="nav-item">
+            <i class="fas fa-book-open"></i>
+            <span>Receitas</span>
+        </a>
+        <a href="pages/loja.html" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Loja <span id="cart-count" class="cart-badge">0</span></span>
+        </a>
+        <a href="pages/conta.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Conta</span>
+        </a>
+    </nav>
+
+    <main>
+        <section class="hero fade-in">
+            <img src="img/banner.jpg" alt="Banner">
+            <div class="hero-content">
+                <span class="tag" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); color: white; margin-bottom: 15px; display: inline-block;">Novo Workshop Online</span>
+                <h1>A arte de criar com as mãos</h1>
+                <p>Descubra o mundo encantador do crochê moderno com receitas exclusivas e materiais premium.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="pages/receitas.html" class="btn btn-primary">Explorar Receitas</a>
+                    <a href="pages/sobre.html" class="btn btn-outline" style="border-color: white; color: white;">Nossa História</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20 fade-in" style="animation-delay: 0.2s;">
+            <div class="section-title">
+                <h2>Categorias Populares</h2>
+            </div>
+            <div class="categories-row">
+                <div class="cat-pill active">Todos</div>
+                <div class="cat-pill">Amigurumis</div>
+                <div class="cat-pill">Bolsas</div>
+                <div class="cat-pill">Moda</div>
+                <div class="cat-pill">Decoração</div>
+                <div class="cat-pill">Infantil</div>
+            </div>
+        </section>
+
+        <section class="mb-20 fade-in" style="animation-delay: 0.4s;">
+            <div class="section-title">
+                <h2>Tendências do Momento</h2>
+                <a href="pages/ideias.html" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">Ver tudo</a>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-container">
+                        <button class="fav-btn" data-id="trend-1"><i class="far fa-heart"></i></button>
+                        <img src="img/2.png" alt="Amigurumi">
+                    </div>
+                    <div class="card-body">
+                        <span class="tag tag-beginner">Iniciante</span>
+                        <h3 class="card-title">Coelhinho Algodão Doce</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 2h</span>
+                            <span><i class="far fa-star"></i> 4.9 (120)</span>
+                        </div>
+                        <a href="pages/receita-detalhe.html?id=trend-1" class="btn btn-outline" style="width: 100%;">Ver Receita</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <button class="fav-btn" data-id="trend-2"><i class="far fa-heart"></i></button>
+                        <img src="img/3.jpg" alt="Bolsa">
+                    </div>
+                    <div class="card-body">
+                        <span class="tag tag-inter">Intermediário</span>
+                        <h3 class="card-title">Bolsa com Estrelas</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 5h</span>
+                            <span><i class="far fa-star"></i> 4.8 (85)</span>
+                        </div>
+                        <a href="pages/receita-detalhe.html?id=trend-2" class="btn btn-outline" style="width: 100%;">Ver Receita</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-container">
+                        <button class="fav-btn" data-id="trend-3"><i class="far fa-heart"></i></button>
+                        <img src="img/4.jpg" alt="Moda">
+                    </div>
+                    <div class="card-body">
+                        <span class="tag tag-expert">Avançado</span>
+                        <h3 class="card-title">Top Verão Rendado</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-clock"></i> 8h</span>
+                            <span><i class="far fa-star"></i> 5.0 (42)</span>
+                        </div>
+                        <a href="pages/receita-detalhe.html?id=trend-3" class="btn btn-outline" style="width: 100%;">Ver Receita</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20 fade-in" style="animation-delay: 0.6s; background: var(--pink-soft); padding: 40px; border-radius: var(--border-radius); text-align: center;">
+            <h2 style="margin-bottom: 15px;">Aprenda no seu ritmo</h2>
+            <p style="margin-bottom: 25px; color: var(--text-light);">Cursos em vídeo, suporte da comunidade e muito mais.</p>
+            <button class="btn btn-primary" onclick="toggleTheme()">Trocar para Modo Escuro <i class="fas fa-moon"></i></button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
